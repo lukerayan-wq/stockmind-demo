@@ -57,10 +57,13 @@
     box.innerHTML = html; box.scrollTop = box.scrollHeight;
     renderQuick();
   }
+  var quickOpen = false;
   function renderQuick() {
     var code = SM.lastCode(), items = code ? ["YES " + code, "NO " + code] : [];
-    items = items.concat(["help", "laptops", "how many monitors do we have?", "send me the inventory report"]).slice(0, 5);
-    $("#quick").innerHTML = items.map(function (t) { return '<button type="button" class="' + (/^(YES|NO) /.test(t) ? "code" : "") + '" data-say="' + esc(t) + '">' + esc(t) + "</button>"; }).join("");
+    items = items.concat(["help", "laptops", "monitors in stock?", "inventory report"]);
+    var shown = quickOpen ? items : items.slice(0, code ? 2 : 3);
+    $("#quick").innerHTML = shown.map(function (t) { return '<button type="button" class="' + (/^(YES|NO) /.test(t) ? "code" : "") + '" data-say="' + esc(t) + '">' + esc(t) + "</button>"; }).join("") +
+      '<button type="button" class="more-btn" data-quickmore aria-expanded="' + quickOpen + '">' + (quickOpen ? "Less ▴" : "More ▾") + "</button>";
   }
   function say(text) {
     if (typing || !text) return;
@@ -80,6 +83,7 @@
     var st = e.target.closest("[data-start]"); if (st) { start(st.getAttribute("data-start")); return; }
     var j = e.target.closest("[data-step]"); if (j) { tour.active = +j.getAttribute("data-step"); tour.manual = true; saveTour(); renderCoach(); return; }
     var r2 = e.target.closest("[data-run]"); if (r2) { var ij = r2.getAttribute("data-run").split(":"); tour.manual = false; journey()[+ij[0]].a[+ij[1]].run(); return; }
+    if (e.target.closest("[data-quickmore]")) { quickOpen = !quickOpen; renderQuick(); var mb = $("#quick [data-quickmore]"); if (mb) mb.focus(); return; }
     if (e.target.closest("[data-exit]")) { tour.mode = "idle"; saveTour(); renderCoach(); return; }
     if (e.target.closest("[data-reset]")) doReset();
   });
@@ -259,7 +263,7 @@
   function renderCoach() {
     var el = $("#coach");
     if (tour.mode === "idle") {
-      el.innerHTML = '<div><div class="title">Try it: you are a member of staff messaging the shop\'s WhatsApp assistant</div><div class="hint">Type your own question in the phone, or follow a short guided demo.</div></div>' +
+      el.innerHTML = '<div><div class="title">Try it: you are a member of staff using the business\'s internal WhatsApp assistant</div><div class="hint">Type your own question in the phone, or follow a short guided demo.</div></div>' +
         '<div class="acts"><button class="btn small primary" type="button" data-start="quick">▶ 90-second demo</button><button class="btn small" type="button" data-start="tour">Guided tour · 4 min</button></div>';
       return;
     }

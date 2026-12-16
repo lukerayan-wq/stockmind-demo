@@ -1,9 +1,12 @@
 # STOCKMIND
 
 **Your Stock. Your Data. Your AI.**
-*Local-First AI Inventory & Sales Automation, as an interactive portfolio demonstration.*
+**Local-First AI Inventory & Operations Management**
 
-STOCKMIND shows how a small business can run its stock room from WhatsApp in plain language. A **locally hosted AI** model
+*An interactive portfolio demonstration.*
+
+STOCKMIND is an internal inventory and operations system: staff run the stock room from WhatsApp in plain language, and
+stock reports, quotations and invoices are produced as internal admin documents. It is not a customer-facing sales bot. A **locally hosted AI** model
 interprets the message. A **controlled transaction engine** reads every figure from the database and puts every change through
 a preview, a single-use confirmation code, role permissions and, where needed, a second person's approval. Every step lands in a
 **hash-chained audit trail**.
@@ -40,6 +43,11 @@ You can also type freely (for example `laptops`, `price of the curve monitor`, `
 
 The page is written for non-technical readers first; architecture, controls and testing evidence sit in expandable
 "For technical reviewers" sections.
+
+## Running costs
+
+The language model runs locally, so there are **no recurring LLM API fees**. The real system still has costs: the PC,
+its electricity, and WhatsApp Business messaging fees under Meta's pricing. No savings figures are claimed.
 
 ## What the demo shows
 

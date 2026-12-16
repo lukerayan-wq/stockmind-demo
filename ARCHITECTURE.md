@@ -1,5 +1,8 @@
 # STOCKMIND architecture (the real system)
 
+*STOCKMIND - Your Stock. Your Data. Your AI. Local-First AI Inventory & Operations Management.*
+An internal staff system; quotations and invoices are internal admin documents.
+
 ```
 WhatsApp Business (Cloud API)
         │  signed webhook, allow-listed staff numbers
