@@ -1,0 +1,19 @@
+Copyright (c) 2026 Luke Rayan. All rights reserved.
+
+This repository (the STOCKMIND portfolio demonstration: source code, text, design and data) is the original work of the
+copyright holder and is published for viewing and evaluation only. No licence is granted to copy, modify, distribute,
+sublicense or create derivative works from it, in whole or in part, without the copyright holder's prior written permission.
+Viewing the website and reading the source on GitHub are permitted. Nothing here grants any right in the STOCKMIND name.
+
+The software is provided "as is", without warranty of any kind.
+
+Third-party material
+--------------------
+This repository contains no third-party code, libraries, fonts or images:
+- The SHA-256 routine (assets/sha256.js) and the PDF writer (assets/pdf.js) were written for this project from public
+  specifications (FIPS 180-4, ISO 32000 / PDF 1.4).
+- Generated PDFs refer to the standard PDF base font Helvetica by name; no font file is embedded or distributed.
+- Emoji and interface text are rendered with the visitor's own system fonts.
+- Product names, customers and staff in the demo are invented.
+Names of third-party products and services mentioned in the documentation (for example WhatsApp, Google Sheets, PostgreSQL,
+Django, Ollama, Qwen) belong to their respective owners and are used only to describe the underlying system.

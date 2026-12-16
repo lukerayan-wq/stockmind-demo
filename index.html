@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOCKMIND - Run your stock room from WhatsApp, with AI on your own computer</title>
+<meta name="description" content="STOCKMIND is an interactive portfolio demo: manage inventory through WhatsApp, generate business documents automatically and keep records consistent, with AI that runs on your own computer. Fictional data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STOCKMIND - Your Stock. Your Data. Your AI.">
+<meta property="og:description" content="Interactive portfolio demo: run a stock room from WhatsApp with AI on your own computer. Approvals, documents and a full history. No sign-up.">
+<meta property="og:url" content="https://lukerayan-wq.github.io/stockmind-demo/">
+<meta property="og:image" content="https://lukerayan-wq.github.io/stockmind-demo/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1a33'/%3E%3Cpath d='M18 40l10-10 8 8 12-14' stroke='%233b82f6' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="view-phone">
+<a class="skip" href="#demo">Skip to the interactive demo</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="STOCKMIND - back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#13284d"/><path d="M18 40l10-10 8 8 12-14" stroke="#3b82f6" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>STOCKMIND</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#demo">Demo</a><a href="#benefits">Benefits</a><a href="#my-role">My role</a><a href="#how">How it works</a><a href="#details">Details</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="intro" aria-labelledby="title">
+    <div class="wrap intro-in">
+      <div class="intro-text">
+        <h1 id="title">STOCKMIND <span>Your Stock. Your Data. Your AI.</span></h1>
+        <p class="pitch">Local-first AI inventory &amp; sales automation. Staff manage stock by WhatsApp in plain language, and every change is
+          checked, confirmed and recorded.</p>
+      </div>
+      <div class="intro-cta">
+        <ul class="chips" aria-label="Highlights">
+          <li>🖥️ AI on your own computer</li><li>💰 No monthly AI fees</li><li>💬 Run stock from WhatsApp</li><li>✅ Approvals &amp; full history</li>
+        </ul>
+        <p class="tiny">Interactive portfolio demo with invented data. Try it below: no sign-up needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo" aria-label="Interactive demo">
+    <div class="wrap">
+      <div class="stage">
+        <div class="coach" id="coach" aria-live="polite"></div>
+        <div class="switch" role="tablist" aria-label="Demo view">
+          <button type="button" id="view-phone" role="tab" aria-selected="true">💬 WhatsApp</button>
+          <button type="button" id="view-office" role="tab" aria-selected="false">📊 Back office <span class="dot" id="office-dot" hidden></span></button>
+        </div>
+        <section class="phone-col" aria-label="Simulated WhatsApp">
+          <div class="phone" role="region" aria-label="WhatsApp conversation with the STOCKMIND assistant">
+            <div class="phone-top">
+              <div class="avatar" aria-hidden="true">SM</div>
+              <div class="who"><strong>STOCKMIND Assistant</strong>
+                <label class="as" for="persona">You are
+                  <select id="persona">
+                    <option value="sales">Sam · Sales</option>
+                    <option value="manager">Morgan · Store Manager</option>
+                    <option value="owner">Alex · Owner</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="chat" id="chat" aria-live="polite" aria-relevant="additions"></div>
+            <div class="quick" id="quick" aria-label="Suggested messages"></div>
+            <form class="composer" id="composer" autocomplete="off">
+              <label class="sr" for="msg">Message</label>
+              <input id="msg" type="text" placeholder="Ask about stock, or type help" maxlength="200">
+              <button class="send" type="submit" aria-label="Send">➤</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="office" aria-label="Back office">
+          <div class="tabs" role="tablist" aria-label="Back-office views">
+            <button role="tab" id="tab-sheet" aria-controls="pane-sheet" aria-selected="true">Inventory sheet</button>
+            <button role="tab" id="tab-dash" aria-controls="pane-dash" aria-selected="false">Approvals <span class="pill" id="pending-pill" hidden>0</span></button>
+            <button role="tab" id="tab-docs" aria-controls="pane-docs" aria-selected="false">Documents <span class="pill blue" id="docs-pill" hidden>0</span></button>
+            <button role="tab" id="tab-audit" aria-controls="pane-audit" aria-selected="false">History</button>
+          </div>
+          <div class="pane" id="pane-sheet" role="tabpanel" aria-labelledby="tab-sheet">
+            <div class="pane-head">
+              <p><strong>Inventory spreadsheet</strong> <span class="muted">updates automatically after each confirmed change</span></p>
+              <span class="sync" id="sync-state">Up to date</span>
+            </div>
+            <div class="table-wrap"><table class="sheet" id="sheet"></table></div>
+          </div>
+          <div class="pane" id="pane-dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
+            <div class="kpis" id="kpis"></div>
+            <h3>Waiting for approval</h3>
+            <div id="approvals"></div>
+            <h3>Stock changes</h3>
+            <div class="table-wrap"><table class="grid" id="ledger"></table></div>
+            <h3>Quotations &amp; invoices</h3>
+            <div id="sales-docs"></div>
+            <details class="more"><summary>Who can do what</summary><div class="table-wrap"><table class="grid" id="roles"></table></div></details>
+          </div>
+          <div class="pane" id="pane-docs" role="tabpanel" aria-labelledby="tab-docs" hidden>
+            <p class="muted small">Real PDF files, created from the current stock in your browser.</p>
+            <div id="docs"></div>
+          </div>
+          <div class="pane" id="pane-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+            <div class="audit-tools">
+              <button class="btn small" id="verify" type="button">Check the history is intact</button>
+              <button class="btn small ghost" id="tamper" type="button">Try altering a record</button>
+              <label class="small muted"><input type="checkbox" id="show-fp"> show fingerprints</label>
+            </div>
+            <p id="verify-out" class="small" role="status"></p>
+            <ol class="audit" id="audit" reversed></ol>
+          </div>
+        </section>
+      </div>
+      <p class="disclose"><span class="badge">Demo</span> Everything here is simulated in your browser with invented products, staff and customers.
+        No AI model, WhatsApp, database or Google account is contacted. <a href="#details">What is real?</a></p>
+    </div>
+  </section>
+
+  <section id="benefits" class="band">
+    <div class="wrap">
+      <h2>What it does for a business</h2>
+      <div class="benefits">
+        <article><span class="ic" aria-hidden="true">🖥️</span><h3>AI that runs on your own computer</h3><p>The AI runs on the business's own PC, not on a rented cloud service, so customer and stock records stay in-house.</p></article>
+        <article><span class="ic" aria-hidden="true">💰</span><h3>No monthly AI usage bills</h3><p>There are no per-message AI charges. The running costs are the computer, its electricity and the WhatsApp Business messaging fees.</p></article>
+        <article><span class="ic" aria-hidden="true">💬</span><h3>Run the stock room from WhatsApp</h3><p>Staff check stock and prices, record deliveries and correct counts in plain language, from the app they already use.</p></article>
+        <article><span class="ic" aria-hidden="true">📄</span><h3>Business documents in seconds</h3><p>Stock reports, quotations and invoices are produced automatically from the same records.</p></article>
+        <article><span class="ic" aria-hidden="true">🔄</span><h3>One consistent set of records</h3><p>Every confirmed change updates the inventory, the shared spreadsheet and the next report, so nobody works from an old list.</p></article>
+        <article><span class="ic" aria-hidden="true">🛡️</span><h3>Stops unauthorised and duplicate changes</h3><p>Each change is previewed and confirmed with a one-time code. Staff can only do what their role allows, and nothing is saved twice.</p></article>
+        <article><span class="ic" aria-hidden="true">✅</span><h3>Clear accountability</h3><p>Sensitive corrections need a second person's approval, and every action is kept in a history that shows who did what, and when.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="my-role">
+    <div class="wrap">
+      <h2>My role: from business problem to working software</h2>
+      <p class="lead">STOCKMIND is the public, fictional showcase of a real inventory system I led for a small business. I owned it end to end. AI coding assistants
+        wrote the code under my direction, and I set the requirements, made the design decisions, built in the controls and tested the results.</p>
+      <ol class="journey">
+        <li><b>Identified the problem</b><span>Small businesses often track stock in spreadsheets and chat threads: counts drift, changes go unapproved and quotes take time.</span></li>
+        <li><b>Designed the solution</b><span>Mapped the real workflows, such as enquiries, deliveries, counts, quotes and invoices, and turned them into clear requirements.</span></li>
+        <li><b>Built in internal controls</b><span>Preview and confirm, role permissions, second-person approval, duplicate prevention and a complete history.</span></li>
+        <li><b>Directed AI-assisted development</b><span>Broke the work into small, reviewable steps for AI coding assistants, and reviewed and accepted each one against written criteria.</span></li>
+        <li><b>Tested like an auditor</b><span>Wrote the test scenarios, ran supervised live sessions on WhatsApp and recorded each result as pass or fail with evidence.</span></li>
+        <li><b>Delivered working software</b><span>A working local system connected to WhatsApp and Google Sheets, plus a copy-and-run Windows package.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="how" class="band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="flow" aria-label="How a request flows through STOCKMIND">
+        <li><span class="n">1</span><b>Staff send a WhatsApp message</b><span>"We received 10 chargers at $21 each"</span></li>
+        <li><span class="n">2</span><b>The AI on your computer reads it</b><span>It works out the intent and the product. It never edits records itself.</span></li>
+        <li><span class="n">3</span><b>STOCKMIND checks and previews</b><span>It checks the records and the sender's role, then shows what will change.</span></li>
+        <li><span class="n">4</span><b>A person confirms</b><span>With a one-time code, plus a manager's approval when needed.</span></li>
+        <li><span class="n">5</span><b>Everything updates together</b><span>Records, spreadsheet, documents and history.</span></li>
+      </ol>
+      <p class="note"><b>What leaves the computer:</b> WhatsApp messages travel through Meta's WhatsApp Business service, and the stock list is published
+        to Google Sheets. All other records, such as customers, approvals and history, stay in the local database.</p>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap">
+      <h2>Simulated here vs. real</h2>
+      <div class="two">
+        <div class="box"><h3>In this demo</h3><p>The chat, the AI's understanding, the spreadsheet and the records are all simulated in your browser with invented data.
+          Simple fixed rules stand in for the AI, so unusual wording may get a "please rephrase" reply.</p></div>
+        <div class="box"><h3>In the real system</h3><p>The same steps run on a local server. They were demonstrated in a supervised live WhatsApp session using an owner-controlled business number and invented stock,
+          including the automatic spreadsheet update. It is not a production deployment, and no independent users have tested it yet.</p></div>
+      </div>
+
+      <details class="tech">
+        <summary>For technical reviewers: architecture</summary>
+        <div class="arch" role="img" aria-label="Architecture: WhatsApp Cloud API sends signed webhooks to a webhook-only process behind an outbound tunnel; a Django transaction engine uses a local Ollama model for interpretation and PostgreSQL as the system of record; it produces PDFs, publishes one Google Sheets tab through a restricted writer, and serves a local-only staff dashboard.">
+          <div class="node ext"><b>WhatsApp Cloud API</b><span>signed webhooks · allow-listed staff numbers</span></div>
+          <div class="arrow" aria-hidden="true">↓</div>
+          <div class="node edge"><b>Webhook-only process</b><span>outbound quick tunnel · no dashboard/login exposed</span></div>
+          <div class="arrow" aria-hidden="true">↓</div>
+          <div class="row3">
+            <div class="node ai"><b>Ollama + Qwen (local GPU)</b><span>intent extraction to a JSON schema · no write access</span></div>
+            <div class="node core"><b>Django transaction engine</b><span>validation · previews · single-use codes · RBAC · approvals · idempotent commands</span></div>
+            <div class="node db"><b>PostgreSQL</b><span>system of record · append-only ledger · hash-chained audit log</span></div>
+          </div>
+          <div class="arrow" aria-hidden="true">↓</div>
+          <div class="row3">
+            <div class="node doc"><b>ReportLab PDFs</b><span>quotes, invoices, stock reports with SHA-256</span></div>
+            <div class="node ext"><b>Google Sheets API</b><span>restricted writer · read-back verification · refuses to overwrite manual edits</span></div>
+            <div class="node edge"><b>Staff dashboard</b><span>loopback/LAN only · roles · approvals · model selection</span></div>
+          </div>
+        </div>
+        <p class="small">Stack: Python 3.14, Django 6, PostgreSQL 18, Ollama (Qwen), ReportLab, Waitress, Cloudflare quick tunnel, WhatsApp Cloud API, Google Sheets API.
+          The Windows package bundles Python and PostgreSQL with setup/start/stop/check/backup/restore launchers.</p>
+      </details>
+
+      <details class="tech">
+        <summary>For technical reviewers: controls</summary>
+        <ul>
+          <li><b>Constrained AI:</b> the model returns structured intent only. The engine resolves products from the database, so ambiguous input gets a question, not a guess.</li>
+          <li><b>Idempotency:</b> single-use confirmation codes and command IDs, so a replayed or duplicated confirmation never applies twice. Quotes and invoices never move stock.</li>
+          <li><b>Segregation of duties:</b> count corrections need a different approver, and self-approval is refused and logged.</li>
+          <li><b>RBAC everywhere:</b> the same permission checks apply on WhatsApp and the dashboard.</li>
+          <li><b>Audit:</b> append-only ledger and a SHA-256 hash-chained audit log. This is <i>tamper-evident</i>, not tamper-proof: it detects edits to past entries, but someone with full control of the machine could rebuild the chain.</li>
+          <li><b>Exposure:</b> only the webhook route is reachable, signatures are verified, and unknown senders are refused.</li>
+          <li><b>Single connected host:</b> the Windows package checks whether WhatsApp is already routed to another computer before connecting. It guards that channel only; it is not a universal lock.</li>
+          <li><b>Spreadsheet:</b> one tab, written by a separate restricted process, verified by reading it back, and paused if edited by hand.</li>
+        </ul>
+      </details>
+
+      <details class="tech">
+        <summary>For technical reviewers: testing evidence (December 2026)</summary>
+        <ul>
+          <li>An automated test suite of over 2,200 tests passes locally (unit, integration, permission and transaction-integrity tests).</li>
+          <li>A supervised live acceptance session on an owner-controlled WhatsApp Business number with invented stock:
+            <ul>
+              <li>a report PDF was delivered;</li>
+              <li>a receipt was previewed, cancelled, then confirmed exactly once;</li>
+              <li>the spreadsheet row updated within about 1 to 11 seconds, and every row matched the database afterwards.</li>
+            </ul>
+          </li>
+          <li>Windows package tested in an isolated install:
+            <ul>
+              <li>restored data matched the source row for row;</li>
+              <li>start, stop, backup and restore all worked;</li>
+              <li>a simulated move to another computer succeeded. It has not yet been verified on the target laptop.</li>
+            </ul>
+          </li>
+          <li>Not claimed: production use, independent user testing, perfect AI understanding, or measured cost savings.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>STOCKMIND</b> · Your Stock. Your Data. Your AI. · Interactive portfolio demonstration. All products, customers and staff are invented, and no data leaves your browser.<br>
+      © 2026 Luke Rayan. All rights reserved. STOCKMIND is a portfolio project name, not affiliated with any other product of a similar name.</p>
+    <button class="btn small ghost light" id="reset" type="button">↺ Reset demo</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/sha256.js"></script>
+<script src="assets/pdf.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
